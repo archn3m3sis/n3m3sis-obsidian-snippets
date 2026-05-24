@@ -1,0 +1,59 @@
+/* ============================================================
+   pdf-dark-mode.css
+   Force every PDF rendered by Obsidian's built-in PDF.js viewer
+   to display with a dark background and inverted text colors,
+   while keeping photographs / colored diagrams hue-accurate via
+   the classic `invert(1) hue-rotate(180deg)` trick.
+
+   Covers:
+     - Embedded PDFs in markdown    (`.pdf-embed`)
+     - Dedicated PDF tabs/leaves    (`.pdf-viewer-container`)
+     - The page canvases themselves (`.pdf-canvas`, `.canvasWrapper`,
+       `.textLayer` so selectable text stays aligned)
+
+   To disable temporarily: Settings → Appearance → CSS snippets →
+   toggle "pdf-dark-mode" off. To remove entirely: delete this file.
+   ============================================================ */
+
+/* --- 1. Dark frame around the whole PDF viewer ------------- */
+.pdf-viewer-container,
+.pdf-embed,
+.workspace-leaf-content[data-type="pdf"] .view-content {
+    background-color: #1e1e1e !important;
+}
+
+/* The toolbar / sidebar chrome (page thumbnails, outline) */
+.pdf-toolbar,
+.pdf-sidebar,
+.pdf-thumbnail-view,
+.pdf-outline-view {
+    background-color: #252525 !important;
+    color: #e0e0e0 !important;
+}
+
+/* --- 2. Invert the actual rendered pages ------------------- */
+/* `.pdf-canvas` is the rasterized page; `.canvasWrapper` wraps it.
+   We invert both the canvas and the text layer so the selectable
+   text overlay matches the visible page. Hue-rotate cancels the
+   color shift on photos. */
+.pdf-canvas,
+.canvasWrapper,
+.canvasWrapper > canvas,
+.textLayer {
+    filter: invert(1) hue-rotate(180deg) !important;
+    /* Slight brightness/contrast boost makes scanned PDFs less muddy */
+    /* filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(1.05) !important; */
+}
+
+/* Annotation layer (highlights, links) sits above the canvas.
+   Inverting it twice (once via parent, once here) would re-flip
+   it — leave it alone so highlights stay yellow, not blue. */
+.annotationLayer {
+    filter: none !important;
+}
+
+/* --- 3. Page separators / shadow halos ---------------------- */
+.page {
+    box-shadow: 0 0 0 1px #333 !important;
+    border-color: #333 !important;
+}

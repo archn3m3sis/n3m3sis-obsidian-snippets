@@ -1,0 +1,15 @@
+/* bold-amber.css - force-override Brutal Gum's strong color */
+
+.theme-dark strong,
+.theme-dark .cm-strong,
+.theme-dark .markdown-rendered strong,
+.theme-dark .markdown-source-view strong {
+  color: #e0b06b !important;
+}
+
+.theme-light strong,
+.theme-light .cm-strong,
+.theme-light .markdown-rendered strong,
+.theme-light .markdown-source-view strong {
+  color: #a67730 !important;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "heading-child-indicators",
+  "name": "Heading Child Indicators",
+  "version": "0.1.0",
+  "minAppVersion": "1.0.0",
+  "description": "Show child-level diamonds on collapsed headings + parent/child breadcrumb labels on expanded headings.",
+  "author": "kyle",
+  "isDesktopOnly": false
+}

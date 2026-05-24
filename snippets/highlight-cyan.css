@@ -1,0 +1,20 @@
+/* highlight-cyan.css - force-override Brutal Gum's mark/highlight */
+
+.theme-light mark,
+.theme-light .cm-highlight,
+.theme-light .markdown-rendered mark,
+.theme-light .markdown-source-view mark {
+  background-color: #bce4dd !important;
+  background: #bce4dd !important;
+}
+
+.theme-dark mark,
+.theme-dark .cm-highlight,
+.theme-dark .markdown-rendered mark,
+.theme-dark .markdown-source-view mark {
+  background-color: #2d5a52 !important;
+  background: #2d5a52 !important;
+  color: #e8e8e8 !important;
+  border-color: #3a7068 !important;
+  border-bottom-color: #3a7068 !important;
+}
